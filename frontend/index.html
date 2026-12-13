@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Patient Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Hospital Patient Management System</h1>
+    <p>Data Structures Project: Linked List · Queue · Stack · Binary Search Tree</p>
+  </header>
+
+  <main>
+    <!-- Dashboard counters -->
+    <section class="stats">
+      <div class="stat"><span id="total">0</span>Total patients</div>
+      <div class="stat"><span id="waiting">0</span>Waiting</div>
+      <div class="stat"><span id="treated">0</span>Treated</div>
+      <div class="stat"><span id="treeHeight">0</span>BST height</div>
+    </section>
+
+    <div class="grid">
+      <!-- Register a patient -->
+      <section class="card">
+        <h2>Register patient</h2>
+        <form id="addForm">
+          <label>Name <input id="name" required maxlength="40"></label>
+          <label>Age <input id="age" type="number" min="1" max="150" required></label>
+          <label>Disease <input id="disease" required maxlength="40"></label>
+          <button type="submit">Add patient</button>
+        </form>
+        <p class="hint">Saved in the <b>Linked List</b>, added to the <b>BST</b> and put at the back of the <b>Queue</b>.</p>
+      </section>
+
+      <!-- Waiting queue -->
+      <section class="card">
+        <h2>Waiting queue <small>(FIFO)</small></h2>
+        <div id="queue" class="queue"></div>
+        <button id="treatBtn">Treat next patient</button>
+        <p class="hint"><b>Dequeue</b> takes the patient at the front and <b>pushes</b> them onto the history stack.</p>
+      </section>
+
+      <!-- History stack -->
+      <section class="card">
+        <h2>Treatment history <small>(Stack, LIFO)</small></h2>
+        <div id="history" class="stack"></div>
+      </section>
+
+      <!-- Search -->
+      <section class="card">
+        <h2>Search</h2>
+        <form id="searchForm">
+          <select id="searchType">
+            <option value="name">By name (BST)</option>
+            <option value="id">By ID (Linked List)</option>
+          </select>
+          <input id="searchText" placeholder="Enter name or ID" required>
+          <button type="submit">Search</button>
+        </form>
+        <div id="searchResult"></div>
+      </section>
+    </div>
+
+    <!-- All records -->
+    <section class="card">
+      <div class="row">
+        <h2>All patients</h2>
+        <div>
+          <button class="tab active" data-view="patients">Order added (Linked List)</button>
+          <button class="tab" data-view="sorted">A to Z (BST in-order)</button>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Disease</th><th>Status</th></tr></thead>
+        <tbody id="table"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
