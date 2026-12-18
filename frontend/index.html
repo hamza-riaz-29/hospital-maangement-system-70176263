@@ -9,7 +9,6 @@
 <body>
   <header>
     <h1>Hospital Patient Management System</h1>
-    <p>Data Structures Project: Linked List · Queue · Stack · Binary Search Tree</p>
   </header>
 
   <main>
@@ -31,20 +30,18 @@
           <label>Disease <input id="disease" required maxlength="40"></label>
           <button type="submit">Add patient</button>
         </form>
-        <p class="hint">Saved in the <b>Linked List</b>, added to the <b>BST</b> and put at the back of the <b>Queue</b>.</p>
       </section>
 
       <!-- Waiting queue -->
       <section class="card">
-        <h2>Waiting queue <small>(FIFO)</small></h2>
+        <h2>Waiting Patients <small>(FIFO)</small></h2>
         <div id="queue" class="queue"></div>
         <button id="treatBtn">Treat next patient</button>
-        <p class="hint"><b>Dequeue</b> takes the patient at the front and <b>pushes</b> them onto the history stack.</p>
       </section>
 
       <!-- History stack -->
       <section class="card">
-        <h2>Treatment history <small>(Stack, LIFO)</small></h2>
+        <h2>Treatment history </h2>
         <div id="history" class="stack"></div>
       </section>
 
@@ -53,8 +50,8 @@
         <h2>Search</h2>
         <form id="searchForm">
           <select id="searchType">
-            <option value="name">By name (BST)</option>
-            <option value="id">By ID (Linked List)</option>
+            <option value="name">By Name </option>
+            <option value="id">By ID </option>
           </select>
           <input id="searchText" placeholder="Enter name or ID" required>
           <button type="submit">Search</button>
@@ -68,8 +65,8 @@
       <div class="row">
         <h2>All patients</h2>
         <div>
-          <button class="tab active" data-view="patients">Order added (Linked List)</button>
-          <button class="tab" data-view="sorted">A to Z (BST in-order)</button>
+          <button class="tab active" data-view="patients">Order by Name</button>
+          <button class="tab" data-view="sorted">Order by ID</button>
         </div>
       </div>
       <table>
